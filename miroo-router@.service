@@ -1,0 +1,17 @@
+[Unit]
+Description=Miroo AI Router
+After=network.target
+
+[Service]
+Type=simple
+User=%I
+WorkingDirectory=/home/%I/miroo-router
+Environment=PATH=/home/%I/miroo-router/venv/bin:/usr/local/bin:/usr/bin
+ExecStart=/home/%I/miroo-router/venv/bin/python3 -m uvicorn miroo_router.server:app --host 0.0.0.0 --port 8765 --no-access-log
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

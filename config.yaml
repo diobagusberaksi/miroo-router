@@ -1,0 +1,62 @@
+# ── Miroo Router Config ──
+# api_key bisa: string single key ATAU list[!!str] untuk multi-key rotator
+
+providers:
+
+  - name: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key:
+      - sk-or-key-1-abc
+      - sk-or-key-2-def
+      - sk-or-key-3-ghi
+    models:
+      - name: deepseek/deepseek-chat
+        alias: deepseek
+        rpm: 20
+        tpm: 100000
+      - name: google/gemini-2.5-flash
+        alias: gemini-flash
+        rpm: 30
+        tpm: 200000
+      - name: openai/gpt-4o-mini
+        alias: gpt4o
+        rpm: 30
+        tpm: 200000
+    weight: 100
+    timeout: 90
+    credit_check: true
+
+  - name: custom_openai
+    base_url: https://api.example.com/v1
+    api_key: sk-single-key-here
+    models:
+      - name: gpt-4o
+        alias: gpt4o
+        rpm: 10
+        tpm: 50000
+    weight: 50
+    timeout: 60
+
+  - name: local_llamacpp
+    base_url: http://localhost:8080/v1
+    api_key: dummy
+    models:
+      - name: local-llama-8b
+        alias: local8b
+        rpm: 9999
+        tpm: 999999
+    weight: 20
+    timeout: 120
+
+settings:
+  health_check_interval: 30
+  slow_threshold: 15
+  failure_threshold: 2
+  max_retries: 3
+  retry_backoff: 2
+  default_model_alias: deepseek
+  host: 0.0.0.0
+  port: 8765
+  log_level: INFO
+  circuit_halfopen_after: 60
+  circuit_failure_rate: 0.5
